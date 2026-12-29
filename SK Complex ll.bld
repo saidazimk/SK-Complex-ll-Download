@@ -1,0 +1,127 @@
+#New Build 10-Floor Building
+<Include NewBuild/Script.txt> #Lift Excelsior
+NB_ImportElevators()
+NB_DisableAllFixtures()
+
+#Enable Fixtures (1 = KONE KSS-670, 2 = KONE KSS-570, 28 = KONE KSS-570 Blue, 30 = KONE KSS-280)
+NB_EnableFixtures(24)
+NB_EnableFixtures(15)
+NB_EnableFixtures(12)
+NB_EnableFixtures(10)
+NB_EnableFixtures(7)
+
+#Rename floors 0-9 to display as 1-10 on buttons and indicators
+NB_Rename(0, 1)
+NB_Rename(1, 2)
+NB_Rename(2, 3)
+NB_Rename(3, 4)
+NB_Rename(4, 5)
+NB_Rename(5, 6)
+NB_Rename(6, 7)
+NB_Rename(7, 8)
+NB_Rename(8, 9)
+NB_Rename(9, 10)
+NB_FinishFixtures()
+
+NB_Setup()
+NB_SpawnPoint(0, -35)
+NB_SpawnRotation(0, 0, 0)
+NB_ImportCars()
+NB_ImportCouch()
+
+# 1. Building Textures
+Set NB_walltex = Brick1
+Set NB_floortex = Carpet1
+Set NB_ceiltex = White
+Set NB_doortex = Door7
+Set NB_trimtex = Trim7
+
+# 2. Elevator Cab & Door Textures (placed right underneath)
+Set NB_liftwalltex = LiftWall2
+Set NB_liftceilingtex = LiftCeiling2
+Set NB_liftfloortex = LiftFloor2
+Set NB_liftdoortex = LiftDoor
+Set NB_shaftdoortex = LiftDoor4
+Set NB_lifttrimtex = Trim4
+Set NB_liftspeed = 20
+
+# 3. Your Floors & Elevator
+<EndFloor>
+
+#Ground Floor (Floor 0, labeled 1) with Front Entrance Door
+<Floor 0>
+NB_Build(-35, -20, 35, 20)
+NB_Door(0, -20, 2, front, left)
+NB_Car(12, -30, left, Supercar, Ferrari, Red)
+NB_Car(-12, -30, right, SUV, BMW, Black)
+
+# Building B (next door at X = 55..95)
+NB_Build(55, -20, 95, 20)
+NB_Door(60, -20, 2, back, left)
+NB_Car(75, -30, left, SUV, BYD, Black)
+NB_Car(75, -40, left, Saloon, BMW, Blue)
+NB_Car(75, -50, left, Estate, Mercedes, Black)
+<EndFloor>
+
+#Upper Floors (Floors 1 to 9, labeled 2 to 5)
+<Floors 1 to 9>
+NB_Build(-35, -20, 35, 20)
+<EndFloors>
+
+<Floors 1 to 20>
+NB_Build(55, -20, 95, 20)
+<EndFloors>
+
+<Floor 4>
+# 1. Cut Doorway Openings Through Both Exterior Walls (X = 35 and X = 55, Z = -4.5 to 4.5)
+CutAll 34.5, 0, -4.5, 35.5, 12.5, 4.5, true, false
+CutAll 54.5, 0, -4.5, 55.5, 12.5, 4.5, true, false
+
+# 2. Skybridge Floor & Ceiling Slab (X = 35 to 55, Z = -4.5 to 4.5 — flush with the doorway width!)
+AddFloor BridgeFloor, %NB_floortex%, 0.5, 35, -4.5, 55, 4.5, 0, 0, false, false, 0, 0, false
+AddFloor BridgeCeiling, Brick1, 0.5, 35, -4.5, 55, 4.5, 11, 11, false, false, 0, 0, false
+
+# 3. Brick Curb Walls + Crystal-Clear Glass Aligned Directly Into the Doorposts (Z = -4.5 and Z = 4.5)
+AddWall BridgeCurbS, %NB_walltex%, 0.3, 35, -4.5, 55, -4.5, 2.5, 2.5, 0, 0, 0, 0, false
+AddWall BridgeGlassS, Clear, 0.1, 35, -4.5, 55, -4.5, 8.5, 8.5, 2.5, 2.5, 0, 0, false
+
+AddWall BridgeCurbN, %NB_walltex%, 0.3, 55, 4.5, 35, 4.5, 2.5, 2.5, 0, 0, 0, 0, false
+AddWall BridgeGlassN, Clear, 0.1, 55, 4.5, 35, 4.5, 8.5, 8.5, 2.5, 2.5, 0, 0, false
+
+# 4. Four Vertical Black Metal Bars Framing Both Doorways (Matches Your 4 Circled Edges!)
+# Building A Entrance Posts (X = 35.15, South Z = -4.5 & North Z = 4.5)
+AddWall BridgePostAS, Black, 0.3, 35.0, -4.5, 35.3, -4.5, 11, 11, 0, 0, 0, 0, false
+AddWall BridgePostAN, Black, 0.3, 35.0, 4.5, 35.3, 4.5, 11, 11, 0, 0, 0, 0, false
+
+# Building B Entrance Posts (X = 54.85, South Z = -4.5 & North Z = 4.5)
+AddWall BridgePostBS, Black, 0.3, 54.7, -4.5, 55.0, -4.5, 11, 11, 0, 0, 0, 0, false
+AddWall BridgePostBN, Black, 0.3, 54.7, 4.5, 55.0, 4.5, 11, 11, 0, 0, 0, 0, false
+<EndFloor>
+
+#8 elevators serving Floors 0 to 9 (10 stops) + Stairs
+NB_Elevator(0, 9, 15, 2, 4, 6, 6.25, 5, 3, 1, 2, %NB_walltex%, true, 1, 1)
+NB_Elevator(0, 9, 10, 3, 1, 26, 14, 5, 3, 1, 2, %NB_walltex%, true, 1, 1)
+NB_Elevator(0, 9, 12, 5, 2, -29, -11.5, 3, 2, 5, 1, %NB_walltex%, true, 1, 1)
+NB_PlatformLift(0, 2, -32, 0, south, true, %NB_walltex%, true, east)
+NB_Stairs(5, 15, left, 0, 9, 1, false, false, false)
+
+# 4. BUILDING B ELEVATOR & STAIRS (Put these right under Building A's elevators!)
+NB_Elevator(0, 20, 24, 2, 4, 80, 6.25, 5, 3, 1, 2, %NB_walltex%, true, 1, 1)
+NB_Stairs(80, 15, left, 0, 20, 1, false, false, false)
+
+#Lobby Ceiling Light (Floor 0, near front of elevator)
+AddLight Floor 0, LobbyLight, 0
+SetPosition Floor 0:LobbyLight, 0, 10, -5
+SetLightColor Floor 0, LobbyLight, 1, 0.95, 0.85
+
+#Upper Floors Ceiling Lights (Floors 1 to 4)
+<Floors 1 to 9>
+AddLight Floor %floor%, HallLight, 0
+SetPosition Floor %floor%:HallLight, 0, 10, -5
+SetLightColor Floor %floor%, HallLight, 1, 0.95, 0.85
+<EndFloors>
+
+#Elevator Car Light (moves with the cab)
+AddLight Elevator 1:Car 1, CabLight, 0
+SetPosition Elevator 1:Car 1:CabLight, -0.13, 8.34, 6.66
+SetLightColor Elevator 1:Car 1, CabLight, 1, 1, 1
